@@ -13,7 +13,9 @@ jobs:
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64"
       - name: Build
         run: cmake --build build --config Release --parallel 4
-      - name: Zip the VST3
-        shell: bash
-        run: |
-          cd build/G
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: GenieLamp-${{ matrix.os }}
+          path: build/**/*.vst3
+          if-no-files-found: error
